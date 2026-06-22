@@ -1,0 +1,12 @@
+name: ArchDrawingExporter
+version: 1.0.0
+authors:
+  - atsushisato
+description: Rhinoモデルから平面図・立面図・断面図・天井伏図をRhino内に生成するプラグイン
+url: ""
+keywords:
+  - architecture
+  - drawing
+  - floor plan
+  - elevation
+  - section

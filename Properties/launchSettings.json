@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Rhino 8 - Mac": {
+      "commandName": "Executable",
+      "executablePath": "/Applications/Rhino 8.app/Contents/MacOS/Rhinoceros",
+      "environmentVariables": {
+        "RHINO_PACKAGE_DIRS": "${workspaceFolder}/bin/Debug/net7.0/"
+      }
+    }
+  }
+}
