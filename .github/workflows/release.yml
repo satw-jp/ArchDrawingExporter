@@ -1,0 +1,48 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '7.0.x'
+
+      - name: Install Rhino (headless / NuGet only)
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release
+
+      - name: Install Yak
+        run: |
+          curl -L -o yak.zip "https://files.mcneel.com/yak/tool/latest/mac/yak.zip"
+          unzip yak.zip -d yak_bin
+
+      - name: Package .yak
+        run: |
+          mkdir dist
+          cp bin/Release/net7.0/ArchDrawingExporter.rhp dist/
+          cp manifest.yml dist/
+          cd dist
+          ../../yak_bin/yak build
+          echo "YAK_FILE=$(ls *.yak)" >> $GITHUB_ENV
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.yak
+          body: |
+            ## インストール方法
+            1. `.yak` ファイルをダウンロード
+            2. Rhinoのビューポートにドラッグ＆ドロップ
+            3. Rhinoを再起動
